@@ -14,23 +14,23 @@ Working. The generator runs end to end with `openpyxl` and produces the workbook
 
 ## Features
 
-- **Seven tabs**: Home, Personal Data, Income, Deductions, Assets and Rights, Summary and Useful Links.
-- **Navigation bar**: merged cells in rows 1–2 of every tab with a hyperlink to `#'Tab'!A1`; the current tab is highlighted.
-- **List validation**: income type (5 options), deduction category (7) and asset group (6), applied through `DataValidation`.
-- **Automatic totals**: `=SUM(...)` on Income (40 rows), Deductions (30) and Assets (25).
-- **Conditional formatting**: income values above R$ 10,000 are highlighted.
-- **Consolidated summary**: formulas that pull the three totals, compute the base (income − deductions) and an estimated tax.
-- **Useful links**: shortcuts to the Brazilian Federal Revenue, e-CAC, refund lookup and DIO challenge material.
-- **Visual theme**: black, white and grey, with gridlines off and frozen headers.
+- Seven tabs: Home, Personal Data, Income, Deductions, Assets and Rights, Summary and Useful Links.
+- Navigation bar: merged cells in rows 1–2 of every tab with a hyperlink to `#'Tab'!A1`; the current tab is highlighted.
+- List validation: income type (5 options), deduction category (7) and asset group (6), applied through `DataValidation`.
+- Automatic totals: `=SUM(...)` on Income (40 rows), Deductions (30) and Assets (25).
+- Conditional formatting: income values above R$ 10,000 are highlighted.
+- Consolidated summary: formulas that pull the three totals, compute the base (income − deductions) and an estimated tax.
+- Useful links: shortcuts to the Brazilian Federal Revenue, e-CAC, refund lookup and DIO challenge material.
+- Visual theme: black, white and grey, with gridlines off and frozen headers.
 
 ## Architecture
 
 The script is linear: it defines the palette, styles and helpers, then creates each tab in order and saves the `.xlsx`. Four helpers carry the repetition:
 
-- `barra_navegacao(ws, ncols)` — splits the width into seven buttons and links each one to its tab.
-- `titulo(ws, texto, ncols, linha)` — merged title band.
-- `cabecalho(ws, linha, valores)` — table header.
-- `linha_campo(ws, r, label, valor, zebra, ph)` — label/value pair with zebra striping.
+- `barra_navegacao(ws, ncols)`, splits the width into seven buttons and links each one to its tab.
+- `titulo(ws, texto, ncols, linha)`, merged title band.
+- `cabecalho(ws, linha, valores)`, table header.
+- `linha_campo(ws, r, label, valor, zebra, ph)`, label/value pair with zebra striping.
 
 ```mermaid
 flowchart LR
@@ -56,7 +56,7 @@ flowchart LR
 
 ## Repository structure
 
-```
+```text
 organizador-imposto-de-renda/
 ├── gerar_planilha.py          # full workbook generator
 ├── Organizador_IRPF.xlsx      # generated output (committed)
@@ -89,11 +89,11 @@ There are no automated tests. Verification consisted of running the generator fr
 
 ## Technical decisions and trade-offs
 
-- **Excel as the interface, Python only as the generator**: end users do not need Python to use the workbook; in exchange, layout changes require running the script again.
-- **Plain `.xlsx`, no VBA**: opens without a macro warning and works in LibreOffice; in exchange, the "buttons" are cell hyperlinks, not form controls.
-- **Native formulas instead of values computed in Python**: the workbook recalculates as the user edits; in exchange, reading the file with `openpyxl` in `data_only` mode outside Excel returns `None` for formula cells.
-- **Validation lists as strings in code**: simple, no helper sheet; in exchange, adding a category means editing code and regenerating the file.
-- **Fixed 15% rate in the summary**: keeps the workbook generic and educational, but does not reproduce the progressive tax table.
+- Excel as the interface, Python only as the generator: end users do not need Python to use the workbook; in exchange, layout changes require running the script again.
+- Plain `.xlsx`, no VBA: opens without a macro warning and works in LibreOffice; in exchange, the "buttons" are cell hyperlinks, not form controls.
+- Native formulas instead of values computed in Python: the workbook recalculates as the user edits; in exchange, reading the file with `openpyxl` in `data_only` mode outside Excel returns `None` for formula cells.
+- Validation lists as strings in code: simple, no helper sheet; in exchange, adding a category means editing code and regenerating the file.
+- Fixed 15% rate in the summary: keeps the workbook generic and educational, but does not reproduce the progressive tax table.
 
 ## Known limitations and roadmap
 

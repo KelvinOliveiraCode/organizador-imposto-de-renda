@@ -10,27 +10,27 @@ Agregador de dados para a declaração de Imposto de Renda em uma planilha Excel
 
 ## Status
 
-Funcional. O gerador roda de ponta a ponta com `openpyxl` e produz o arquivo com as sete abas. Não há testes automatizados.
+Funcional. O gerador roda do início ao fim com `openpyxl` e produz o arquivo com as sete abas. Não há testes automatizados.
 
 ## Funcionalidades
 
-- **Sete abas**: Início, Dados Pessoais, Rendimentos, Deduções, Bens e Direitos, Resumo e Links úteis.
-- **Barra de navegação**: células mescladas nas linhas 1–2 de cada aba com hyperlink para `#'Aba'!A1`; a aba atual aparece destacada.
-- **Validação em lista**: tipo de rendimento (5 opções), categoria de dedução (7) e grupo de bem (6), aplicadas por `DataValidation`.
-- **Totais automáticos**: `=SUM(...)` em Rendimentos (40 linhas), Deduções (30) e Bens e Direitos (25).
-- **Formatação condicional**: valores de rendimento acima de R$ 10.000 ganham destaque.
-- **Resumo consolidado**: fórmulas que puxam os três totais, calculam a base (rendimentos − deduções) e um imposto estimado.
-- **Links úteis**: atalhos para Receita Federal, e-CAC, restituição e materiais do desafio DIO.
-- **Tema visual**: preto, branco e cinza, com gridlines desligadas e cabeçalhos congelados.
+- Sete abas: Início, Dados Pessoais, Rendimentos, Deduções, Bens e Direitos, Resumo e Links úteis.
+- Barra de navegação: células mescladas nas linhas 1–2 de cada aba com hyperlink para `#'Aba'!A1`; a aba atual aparece destacada.
+- Validação em lista: tipo de rendimento (5 opções), categoria de dedução (7) e grupo de bem (6), aplicadas por `DataValidation`.
+- Totais automáticos: `=SUM(...)` em Rendimentos (40 linhas), Deduções (30) e Bens e Direitos (25).
+- Formatação condicional: valores de rendimento acima de R$ 10.000 ganham destaque.
+- Resumo consolidado: fórmulas que puxam os três totais, calculam a base (rendimentos − deduções) e um imposto estimado.
+- Links úteis: atalhos para Receita Federal, e-CAC, restituição e materiais do desafio DIO.
+- Tema visual: preto, branco e cinza, com gridlines desligadas e cabeçalhos congelados.
 
 ## Arquitetura
 
 O script é linear: define paleta, estilos e helpers, cria cada aba em sequência e salva o `.xlsx`. Quatro helpers concentram a repetição:
 
-- `barra_navegacao(ws, ncols)` — divide a largura em sete botões e liga cada um à aba correspondente.
-- `titulo(ws, texto, ncols, linha)` — faixa de título mesclada.
-- `cabecalho(ws, linha, valores)` — cabeçalho de tabela.
-- `linha_campo(ws, r, label, valor, zebra, ph)` — par rótulo/valor com efeito zebrado.
+- `barra_navegacao(ws, ncols)`, divide a largura em sete botões e liga cada um à aba correspondente.
+- `titulo(ws, texto, ncols, linha)`, faixa de título mesclada.
+- `cabecalho(ws, linha, valores)`, cabeçalho de tabela.
+- `linha_campo(ws, r, label, valor, zebra, ph)`, par rótulo/valor com efeito zebrado.
 
 ```mermaid
 flowchart LR
@@ -56,7 +56,7 @@ flowchart LR
 
 ## Estrutura do repositório
 
-```
+```text
 organizador-imposto-de-renda/
 ├── gerar_planilha.py          # gerador completo da planilha
 ├── Organizador_IRPF.xlsx      # saída gerada (versionada)
@@ -89,11 +89,11 @@ Não há testes automatizados. A verificação feita foi executar o gerador do z
 
 ## Decisões técnicas e trade-offs
 
-- **Excel como interface, Python só como gerador**: o usuário final não precisa de Python para usar a planilha; em troca, mudanças de layout exigem rodar o script de novo.
-- **`.xlsx` puro, sem VBA**: abre sem aviso de macro e funciona no LibreOffice; em troca, os "botões" são hyperlinks de célula, não controles de formulário.
-- **Fórmulas nativas em vez de valores calculados no Python**: a planilha recalcula quando o usuário edita; em troca, ler o arquivo com `openpyxl` em modo `data_only` fora do Excel retorna `None` para células de fórmula.
-- **Listas de validação como string no código**: simples e sem aba auxiliar; em troca, incluir uma categoria nova é edição de código e nova geração.
-- **Alíquota fixa de 15% no resumo**: mantém a planilha genérica e didática, mas não reproduz a tabela progressiva.
+- Excel como interface, Python só como gerador: o usuário final não precisa de Python para usar a planilha; em troca, mudanças de layout exigem rodar o script de novo.
+- `.xlsx` puro, sem VBA: abre sem aviso de macro e funciona no LibreOffice; em troca, os "botões" são hyperlinks de célula, não controles de formulário.
+- Fórmulas nativas em vez de valores calculados no Python: a planilha recalcula quando o usuário edita; em troca, ler o arquivo com `openpyxl` em modo `data_only` fora do Excel retorna `None` para células de fórmula.
+- Listas de validação como string no código: simples e sem aba auxiliar; em troca, incluir uma categoria nova é edição de código e nova geração.
+- Alíquota fixa de 15% no resumo: mantém a planilha genérica e didática, mas não reproduz a tabela progressiva.
 
 ## Limitações conhecidas e roadmap
 
